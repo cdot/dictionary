@@ -6,7 +6,7 @@
  * Each LetterNode participates in two linked lists; the `next` pointer
  * points to the next alternative to this letter when composing a word,
  * while the `child` pointer points to the first in a chain of possible
- * child nodes. For example, in a dictionary where we have the two words
+ * child nodes. For example, in a dictionary where we have the words
  * `NO`, `SO` and `SAD`:
  * ```
  *   N -next-> S -next->
@@ -50,7 +50,7 @@ class LetterNode {
   static CHILD_INDEX_SHIFT = 2;
 
   /**
-   * Mask for child index, exclusing above bit masks
+   * Mask for child index, excluding above bit masks
    * @member {number}
    */
   static CHILD_INDEX_BIT_MASK = 0x3FFFFFFF;
@@ -103,6 +103,10 @@ class LetterNode {
    */
   postLetters;
 
+  /**
+   * Construct a for a given letter
+   * @param {string} letter the letter (code point)
+   */
   constructor(letter) {
     /**
      * The letter at this node

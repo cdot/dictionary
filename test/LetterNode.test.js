@@ -1,6 +1,6 @@
 /*Copyright (C) 2019-2022 Crawford Currie http://c-dot.co.uk*/
 /* eslint-env node, mocha */
-
+/* global describe, it */
 import { LetterNode } from "../src/LetterNode.js";
 import { assert } from "chai";
 

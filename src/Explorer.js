@@ -91,6 +91,30 @@ class Explorer {
   }
 
   /**
+   * Checks if all the words are in the dictionary. If all words are
+   * found, exits the program with status 0. If one of the words isn't
+   * found, exits with status 1.
+   * @param {Dictionary} dictionary dawg to explore
+   * @param {string[]?} words list of words to check
+   * @param {function} report reporter function(word). This function
+   * will be called once for each word checked.
+   */
+  static has(dictionary, words, report) {
+    if (!words || words.length === 0)
+      throw Error("Need words to find");
+
+    let ok = true;
+    for (const w of words) {
+      if (!dictionary.hasWord(w)) {
+        ok = false;
+        report(`"${w}" is missing`);
+      }
+    }
+    if (!ok)
+      process.exit(1);
+  }
+
+  /**
    * List all the words in the dictionary. If `words` is given,
    * list all dictionary entries that start with one of the words.
    * @param {Dictionary} dictionary dawg to explore

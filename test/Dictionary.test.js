@@ -1,6 +1,6 @@
 /*Copyright (C) 2019-2022 Crawford Currie http://c-dot.co.uk*/
 /* eslint-env node, mocha */
-
+/* global describe, it */
 import path from "path";
 import { fileURLToPath } from 'url';
 import { Dictionary } from "../src/Dictionary.js";
@@ -74,6 +74,24 @@ describe("Dictionary", () => {
       assert(dic.hasWord("BISONIC"));
 
       assert(dic.hasSequence("VAAR"));
+    });
+  });
+
+  it("removes words", () => {
+    return Fs.readFile(`${__dirname}/data/dictionary.dict`)
+    .then(data => new Dictionary("test").loadDAWG(data.buffer))
+    .then(dic => {
+      dic.removeWord("WEE");
+      assert(!dic.hasWord("WEE"));
+      assert(dic.hasWord("WEENSY"));
+      assert(dic.hasWord("FINITE"));
+      assert(!dic.removeWord("NOTAWORDHONEST"));
+      assert(dic.removeWord("FINITE"));
+      assert(!dic.hasWord("FINITE"));
+      assert(dic.hasWord("INFINITE"));
+      assert(dic.hasWord("FINITELY"));
+      dic.removeWord("FINITELY");
+      // F is no longer a sequence root
     });
   });
 

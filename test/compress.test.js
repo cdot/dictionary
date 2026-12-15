@@ -1,7 +1,8 @@
 /* See README.md at the root of this distribution for copyright and
    license information */
 /* eslint-env node, mocha */
-
+/* global describe, it */
+   
 import path from "path";
 import { fileURLToPath } from 'url';
 import { exec } from "child_process";
@@ -34,14 +35,20 @@ describe("bin/compress", () => {
           const words = [];
           Fs.readFile(txtfile)
           .then(data => data.toString().split(/\r?\n/)
-                .map(w => w.replace(/\s.*$/, "")) // comments
+                .map(w => w.replace(/^#.*$/, "")) // comments
                 .filter(line => line.length > 0)
                 .map(w => words.push(w)))
           .then(() => Fs.readFile(dictfile))
           .then(data => new Dictionary("test").loadDAWG(data.buffer))
-          .then(dic => words.forEach(
-            word => assert(dic.hasWord(word), `${word} missing`)))
-          .then(resolve);
+          .then(dic => {
+            words.forEach(
+              word => {
+                assert(dic.hasWord(word), `${word} missing`);
+              });
+          })
+          .then(() => {
+            resolve();
+          });
         });
       });
     });
