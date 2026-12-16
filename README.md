@@ -1,5 +1,5 @@
 # dictionary
-Javascript support for high performance word dictionaries using [directed acyclic word graphs](https://en.wikipedia.org/wiki/Deterministic_acyclic_finite_state_automaton) in the form of a standalone program and an API.
+Javascript support for high performance word dictionaries using [directed acyclic word graphs](https://en.wikipedia.org/wiki/Deterministic_acyclic_finite_state_automaton) in the form of a standalone program and an API. Works in browser and node.js.
 
 Supports:
 * looking up words,
@@ -11,6 +11,7 @@ Supports:
 
 For an illustration of how it can be used, run
 ```
+$ npm install github:cdot/dictionary
 $ node node_modules/@cdot/dictionary/bin/explore.js
 ```
 
