@@ -1,4 +1,4 @@
-/*Copyright (C) 2019-2022 Crawford Currie http://c-dot.co.uk*/
+/*Copyright (C) 2019-2026 Crawford Currie http://c-dot.co.uk*/
 /* eslint-env node, mocha */
 /* global describe, it */
 import path from "path";
@@ -81,17 +81,26 @@ describe("Dictionary", () => {
     return Fs.readFile(`${__dirname}/data/dictionary.dict`)
     .then(data => new Dictionary("test").loadDAWG(data.buffer))
     .then(dic => {
+      // Word not in the dictionary whould return false
+      assert(!dic.removeWord("NOTAWORDHONEST"));
+      // Word that is also a root shouldn't damage the root
       dic.removeWord("WEE");
       assert(!dic.hasWord("WEE"));
       assert(dic.hasWord("WEENSY"));
+      // Word that is in the middle and end of other words
       assert(dic.hasWord("FINITE"));
-      assert(!dic.removeWord("NOTAWORDHONEST"));
       assert(dic.removeWord("FINITE"));
       assert(!dic.hasWord("FINITE"));
       assert(dic.hasWord("INFINITE"));
       assert(dic.hasWord("FINITELY"));
       dic.removeWord("FINITELY");
-      // F is no longer a sequence root
+      assert(!dic.hasWord("FINITELY"));
+      // Word that has been removed can be re-added painlessly
+      dic.addWord("FINITELY");
+      assert(dic.hasWord("FINITELY"));
+      dic.addWord("WEE");
+      assert(dic.hasWord("WEE"));
+      assert(dic.hasWord("WEENSY"));
     });
   });
 

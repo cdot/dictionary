@@ -1,4 +1,5 @@
 /*Copyright (C) 2019-2022 Crawford Currie http://c-dot.co.uk*/
+/* global assert */
 
 /**
  * Letter node in a Dictionary. Each node has multiple links and helpers
@@ -70,12 +71,6 @@ class LetterNode {
   child;
 
   /**
-   * Is this the end of a valid word?
-   * @member {boolean}
-   */
-  isEndOfWord = false;
-
-  /**
    * List of nodes that link forward to this node. Set up
    * by {@linkcode LetterNode#buildLists|buildLists}.
    * @member {LetterNode[]?}
@@ -113,6 +108,11 @@ class LetterNode {
      * @member {string}
      */
     this.letter = letter;
+    /**
+     * Is this the end of a valid word?
+     * @member {boolean}
+     */
+    this.isEndOfWord = false;
   }
 
   /**
@@ -261,11 +261,11 @@ class LetterNode {
 
   /**
    * Find the letter node at the end of the subtree that matches
-   * the last character in chars, even if it"s not isEndOfWord
+   * the last character in chars, even if it's not marked `isEndOfWord`.
    * @param {string} chars a string of characters that may
    * be the root of a word
    * @param {number} index index into chars
-   * @return {LetterNode} node found, or undefined
+   * @return {LetterNode?} node found, or null
    */
   match(chars, index) {
     let node = this;
@@ -309,7 +309,7 @@ class LetterNode {
 
   /**
    * Find words that can be made from a sorted set of letters.
-   * @param {string[]} chars the available set of characters
+   * @param {string[]} chars the set of characters
    * @param {string} realWord the string built so far in this recursion
    * @param {string} blankedWord the string built using spaces for blanks
    * if they are used

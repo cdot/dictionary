@@ -181,8 +181,8 @@ class Dictionary {
   /**
    * Get a list of the sequence roots for ch. The sequence roots
    * are all those nodes that represent the character in any word.
-   * From a sequence root we can follow post or pre to extend the
-   * word in either direction.
+   * From a sequence root we can follow `postNodes` or `preNodes`
+   * to extend the word in either direction.
    * @param {string} ch character to find roots for
    * @return {LetterNode[]} list of the roots
    */
@@ -194,7 +194,7 @@ class Dictionary {
 
   /**
    * Do the work of adding a word, but don't do anything about
-   * pre-/post- links or sequence roots.
+   * preNode-/postNode- links or sequence roots.
    * @private
    */
   _addWord(word) {
@@ -247,15 +247,10 @@ class Dictionary {
   }
 
   /**
-   * Find start node for the character sequence in the sequence
-   * index i.e. it forms a valid sub-part of a word in the
-   * dictionary. This way we can quickly eliminate sequences
-   * such as "QX" which are never found in the dictionary. Note
-   * that we don't have any way to reproduce the words that the
-   * sequence is a valid part of; that's not the point, this is
-   * intended to help eliminate invalid sequences when extending
-   * a word backwards from a seed letter.
+   * Find a start node for the character sequence in the sequence
+   * index.
    * @param {string} seq letter sequence
+   * @return {LetterNode?} start node or null
    * @private
    */
   findSequence(seq) {
@@ -273,9 +268,9 @@ class Dictionary {
   }
 
   /**
-   * Return true if a start node for the character sequence is found
-   * in the sequence index i.e. it forms a valid sub-part of a word
-   * in the dictionary. This way we can quickly eliminate sequences
+   * Return true if a character sequence forms a valid sub-part of a word
+   * in the dictionary i.e. a start node for the character sequence is found
+   * in the sequence index. Using this we can quickly eliminate sequences
    * such as "QX" which are never found in the dictionary. Note that
    * we don't have any way to reproduce the words that the sequence
    * is a valid part of; that's not the point, this is intended to help
