@@ -14,8 +14,7 @@
 		"url": "git://github.com/cdot/dictionary"
 	},
 	"publishConfig": {
-		"registry": "https://registry.npmjs.org/",
-		"access": "public"
+		"registry": "https://npm.pkg.github.com"
 	},
 	"files": [
 		"package.json",
