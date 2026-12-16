@@ -145,7 +145,7 @@ class Dictionary {
     return foundWords;
   }
 
-  /** 
+  /**
    * Find hangman matches for a set of letters. A hangman match is any
    * word(s) that match against an ordered set of letters, using a space
    * for an any-letter wildcard. For example, "EXAMPLE" is a hangman match

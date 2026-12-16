@@ -304,7 +304,6 @@ class LetterNode {
       }
       node = node.next;
     }
-    
   }
 
   /**

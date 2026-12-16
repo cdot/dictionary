@@ -4,11 +4,11 @@
 	"description": "Dictionaries using directed acyclic word graphs",
 	"type": "module",
 	"main": "./dist/cjs/index.js",
-  "module": "dist/mjs/index.js",
-  "exports": {
-    "import": "./dist/mjs/index.js",
-    "require": "./dist/cjs/index.js"
-  },
+	"module": "dist/mjs/index.js",
+	"exports": {
+		"import": "./dist/mjs/index.js",
+		"require": "./dist/cjs/index.js"
+	},
 	"repository": {
 		"type": "git",
 		"url": "git://github.com/cdot/dictionary"
@@ -22,7 +22,7 @@
 		"README.md",
 		"dist/*/*.js",
 		"dist/*/*.json",
-	    "src/*.js",
+		"src/*.js",
 		"bin/*.js"
 	],
 	"author": {
@@ -35,6 +35,7 @@
 		"chai": "^6.2.2",
 		"docdash": "^2.0.2",
 		"eslint": ">=10.9.1",
+		"eslint-formatter-unix": "^9.0.1",
 		"esprima": "^4.0.1",
 		"jsdoc": "^4.0.5",
 		"marked": "^18.0.11",
@@ -54,8 +55,7 @@
 	"eslintConfig": {
 		"extends": "eslint:recommended",
 		"parserOptions": {
-			"sourceType": "module",
-			"ecmaVersion": 13
+			"sourceType": "module"
 		},
 		"env": {
 			"shared-node-browser": true,
