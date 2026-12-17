@@ -167,7 +167,8 @@ class Trie {
    * Flag all of the redundant nodes in the Trie.  Flagging
    * requires the node comparison function that will take a very
    * long time for a big dictionary. This is especially true
-   * when comparing the nodes with small {@linkcode TrieNode#maxChildDepth|TrieNode.maxChildDepth}'s
+   * when comparing the nodes with small
+   * {@linkcode TrieNode#maxChildDepth|TrieNode.maxChildDepth}'s
    * because there are so many of them. It is faster to start
    * with nodes of the largest `maxChildDepth` to recursively
    * reduce as many lower nodes as possible.

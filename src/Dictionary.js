@@ -41,6 +41,12 @@ class Dictionary {
      * @member {string}
      */
     this.name = name;
+
+    /**
+     * Map of hidden words
+     * @private
+     */
+    this.filter = {};
   }
 
   /**
@@ -98,12 +104,18 @@ class Dictionary {
    * @param {Dictionary~wordCallback} callback function
    */
   eachWord(callback) {
-    return this.root.eachWord("", callback);
+    return this.root.eachWord(
+      "",
+      (word, node) => {
+        if (!this.filter[word])
+          callback(word, node);
+      });
   }
 
   /**
    * Return the LetterNode that matches the last character
-   * in chars, starting from the root / first character.
+   * in chars, starting from the root / first character. Does
+   * not honour words that have been hidden.
    * @param {string} chars characters that may be the root of a word
    * @return {LetterNode} node found, or undefined
    */
@@ -117,6 +129,8 @@ class Dictionary {
    * @return {boolean} true if the word is found, false otherwise
    */
   hasWord(chars) {
+    if (this.filter[chars])
+      return false;
     const m = this.root.match(chars, 0);
     return m && m.isEndOfWord;
   }
@@ -142,6 +156,10 @@ class Dictionary {
     //console.log('Sorted chars', ac);
     const foundWords = {};
     this.root.findWordsThatUse(ac, "", "", foundWords);
+    for (const w in foundWords) {
+      if (this.filter[w])
+        delete foundWords[w];
+    }
     return foundWords;
   }
 
@@ -220,29 +238,38 @@ class Dictionary {
    * if it was empty or already there.
    */
   addWord(word) {
+    let added = false;
+    // Cancel any existing filter
+    if (this.filter[word]) {
+      delete this.filter[word];
+      added = true;
+    }
     if (this._addWord(word)) {
       // Don't recreate, that will be done on demand
       delete this.sequenceRoots;
       // Re-build forward and back lists. This could be done
       // incrementally, but it's a reasonably cheap operation so....
-      this.root.buildLists();
-      return true;
+      this.addLinks();
+      added = true;
     }
-    return false;
+    return added;
   }
 
   /**
-   * Remove a word from the dictionary. This is as simple as
-   * finding the end node for the word and unmarking it as an
-   * endpoint. No attempt is made to prune dangling nodes.
+   * Hide a word from the dictionary. Because the dictionary DAWG
+   * is highly compressed, it's not simple to surgicaly remove a
+   * word. On the assumption that this will be an infrequent
+   * operation, and it only needs to apply to full words, we
+   * simply validate that we have the word in the DAWG and then
+   * add it to a filter list.
    * @return {boolean} true if the word was removed, false
    * if it was empty or not.
    */
-  removeWord(word) {
+  hideWord(word) {
     const m = this.root.match(word, 0);
     if (!m || !m.isEndOfWord)
       return false;
-    m.isEndOfWord = false;
+    this.filter[word] = true;
     return true;
   }
 

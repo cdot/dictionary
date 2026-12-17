@@ -82,18 +82,18 @@ describe("Dictionary", () => {
     .then(data => new Dictionary("test").loadDAWG(data.buffer))
     .then(dic => {
       // Word not in the dictionary whould return false
-      assert(!dic.removeWord("NOTAWORDHONEST"));
+      assert(!dic.hideWord("NOTAWORDHONEST"));
       // Word that is also a root shouldn't damage the root
-      dic.removeWord("WEE");
+      assert(dic.hideWord("WEE"));
       assert(!dic.hasWord("WEE"));
       assert(dic.hasWord("WEENSY"));
       // Word that is in the middle and end of other words
       assert(dic.hasWord("FINITE"));
-      assert(dic.removeWord("FINITE"));
+      assert(dic.hideWord("FINITE"));
       assert(!dic.hasWord("FINITE"));
       assert(dic.hasWord("INFINITE"));
       assert(dic.hasWord("FINITELY"));
-      dic.removeWord("FINITELY");
+      dic.hideWord("FINITELY");
       assert(!dic.hasWord("FINITELY"));
       // Word that has been removed can be re-added painlessly
       dic.addWord("FINITELY");
@@ -139,6 +139,40 @@ describe("Dictionary", () => {
       assert.deepEqual(
         dic.findHangmen("H NGMENS"),
         []);
+    });
+  });
+
+  it("add..hide", () => {
+    return Fs.readFile(`${__dirname}/data/dictionary.dict`)
+    .then(data => new Dictionary("test").loadDAWG(data.buffer))
+    .then(dict => {
+      dict.addLinks();
+      return Promise.all([
+        Fs.readFile(`${__dirname}/data/dictionary.txt`),
+        Fs.readFile(`${__dirname}/data/dictionary.white`),
+        Fs.readFile(`${__dirname}/data/dictionary.black`)
+      ])
+      .then(b => {
+        const white = b[1].toString().split("\n");
+        const black = b[2].toString().split("\n");
+        const words = b[0].toString().split("\n")
+              .filter(w => w.length > 0);
+
+        for (const w of white)
+          dict.addWord(w);
+        for (const w of white)
+          assert(dict.hasWord(w));
+
+        for (const w of black)
+          dict.hideWord(w);
+        for (const w of black)
+          assert(!dict.hasWord(w));
+
+        words.forEach(w => {
+          if (!black.includes(w))
+            assert(dict.hasWord(w));
+        });
+      });
     });
   });
 });
