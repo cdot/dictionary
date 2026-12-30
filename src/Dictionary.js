@@ -175,7 +175,7 @@ class Dictionary {
     theChars = theChars.toUpperCase();
     const list = [];
     this.root.hangmen(theChars, 0, "", list);
-    return list;
+    return list.filter(word => !this.filter[word]);
   }
 
   /**
