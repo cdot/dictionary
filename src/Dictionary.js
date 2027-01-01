@@ -173,9 +173,10 @@ class Dictionary {
    */
   findHangmen(theChars) {
     theChars = theChars.toUpperCase();
-    const list = [];
-    this.root.hangmen(theChars, 0, "", list);
-    return list;
+    let foundWords = [];
+    this.root.hangmen(theChars, 0, "", foundWords);
+    foundWords = foundWords.filter(w => !this.filter[w]);
+    return foundWords;
   }
 
   /**
