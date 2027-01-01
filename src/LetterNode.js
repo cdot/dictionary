@@ -312,7 +312,8 @@ class LetterNode {
    * @param {string} realWord the string built so far in this recursion
    * @param {string} blankedWord the string built using spaces for blanks
    * if they are used
-   * @param {string[]} foundWords list of words found
+   * @param {object<string,string>} foundWords words found, mapped to
+   * the blanked sub-word that matched
    */
   findWordsThatUse(chars, realWord, blankedWord, foundWords) {
     let node = this;

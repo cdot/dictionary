@@ -142,6 +142,20 @@ describe("Dictionary", () => {
     });
   });
 
+  it("excludes hidden words from hangman matches", () => {
+    return Fs.readFile(`${__dirname}/data/dictionary.dict`)
+    .then(data => new Dictionary("test").loadDAWG(data.buffer))
+    .then(dic => {
+      assert(dic.hideWord("HANGMAN"));
+      assert.deepEqual(dic.findHangmen("HANGMAN"), []);
+      assert.deepEqual(
+        dic.findHangmen("H NGM N"),
+        [ 'HANGMEN', 'HUNGMAN', 'HUNGMEN' ]);
+      dic.addWord("HANGMAN");
+      assert.deepEqual(dic.findHangmen("HANGMAN"), [ 'HANGMAN' ]);
+    });
+  });
+
   it("add..hide", () => {
     return Fs.readFile(`${__dirname}/data/dictionary.dict`)
     .then(data => new Dictionary("test").loadDAWG(data.buffer))
